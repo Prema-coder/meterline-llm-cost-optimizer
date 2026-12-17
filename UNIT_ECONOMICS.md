@@ -1,40 +1,99 @@
 # UNIT_ECONOMICS.md
 
-> Every number below is an assumption chosen to be defensible and easy to change. Replace them with what your customer conversations say.
+> This model uses three customer-discovery conversations as directional evidence. Pricing, conversion, margin, acquisition cost, and lifetime assumptions are not yet validated. All figures are planning assumptions, not actual financial results.
 
-## What a converted customer is worth to Meterline
-- Typical converted customer routes **$15,000/month** of LLM spend through Meterline: **$180,000/year** of contract revenue.
-- Meterline's gross margin on resold capacity: **12%** (it buys committed capacity at a discount and passes about 20% to the customer).
-- Gross profit per customer: $180,000 x 12% = **$21,600/year**.
-- Expected lifetime: 2 years, so lifetime gross profit (LTV) = **$43,200**.
+## Customer evidence
 
-## Acquisition cost per channel (founder time valued at $60/hour, no paid spend)
-| Channel | Hours | Cost | Visitors | Cost per visitor |
-|---|---|---|---|---|
-| Show HN / X launch | 20 | $1,200 | 3,000 | $0.40 |
-| Community answers and DMs | 30 | $1,800 | 1,500 | $1.20 |
-| Share loop and SEO pages | 15 | $900 | 1,000 | $0.90 |
-| **Blended** | 65 | $3,900 | 5,500 | **$0.71** |
+Three conversations recorded in `CUSTOMER_CONVERSATIONS.md` indicated the following monthly LLM spend:
 
-The Meterline-only gateway link costs near zero per visitor and is excluded from the blended figure.
+| Interview | Monthly LLM spend |
+|---|---:|
+| Rohan Kulkarni | ~$6,800 |
+| Ananya Nair | ~$3,200 |
+| Siddharth Menon | ~$11,500 |
+| **Average** | **~$7,167** |
 
-## Conversion needed: report to call to customer
-Per visitor: 35% complete an audit, 10% of audits show savings above $1,000/month, 10% of those book a call, 20% of calls become customers.
-0.35 x 0.10 x 0.10 x 0.20 = **0.0007 customers per visitor**, or one customer per **1,429 visitors**.
-CAC = 1,429 x $0.71 = **about $1,010**. LTV / CAC = 43,200 / 1,010 = **about 43x**.
+The observed range is approximately $3,200–$11,500. This small sample does not establish Meterline's average customer spend.
 
-Break-even: the funnel pays back if end-to-end conversion is above $0.71 / $43,200 = **0.0016% of visitors**, roughly 40 times worse than assumed. The unit economics are not the risk. Lead quality and sales cycle are.
+## What a converted customer could be worth
 
-## What must be true for $1M ARR in 18 months
-$1,000,000 / $180,000 = **6 customers**.
-At 0.0007 customers per visitor that needs 6 / 0.0007 = **8,570 visitors in 18 months, about 475 a month**, or about 1,200 completed audits and roughly 120 high-savings audits.
+Planning scenario:
 
-What would have to be true:
-1. **Customers really route about $15k/month.** At $5k/month you need 18 customers and roughly 3x the traffic.
-2. **The 20% discount is deliverable at a 12% margin.** If the discount costs Meterline more, LTV falls and CAC tolerance falls with it.
-3. **High-savings visitors are buyers.** The 10% call-booking rate is the weakest guess. At 2% instead of 10% the tool needs about 2,400 visitors a month, which is still achievable but requires the gateway channel.
-4. **Sales cycles close in about 3 months.** Longer cycles push revenue past month 18.
-5. **Churn stays under about 20% a year.** Committed capacity helps, because contracts are annual.
+- Monthly LLM spend routed through Meterline: **$15,000** (target assumption, above the interview average).
+- Annual routed spend: $15,000 × 12 = **$180,000**.
+- Assumed gross margin: **12%**.
+- Annual gross profit: $180,000 × 12% = **$21,600**.
+- Assumed customer lifetime: **2 years**.
+- Lifetime gross profit (LTV): $21,600 × 2 = **$43,200**.
+
+The 12% margin and two-year lifetime require validation with Meterline's actual commercial and retention data.
+
+Important: annual routed spend is not automatically Meterline's recognized revenue. If the $180,000 is customer spend and Meterline earns only a 12% net take rate, annual revenue would be $21,600. Revenue recognition depends on the actual commercial arrangement and accounting treatment.
+
+## Acquisition cost assumptions
+
+Founder time is valued at $60/hour. The following estimates are planning scenarios, not measured acquisition costs.
+
+| Channel | Hours | Cost | Estimated visitors |
+|---|---:|---:|---:|
+| Show HN / X launch | 20 | $1,200 | 3,000 |
+| Community participation and outreach | 30 | $1,800 | 1,500 |
+| Sharing and SEO experiments | 15 | $900 | 1,000 |
+| **Total** | **65** | **$3,900** | **5,500** |
+
+Blended acquisition cost per visitor: $3,900 ÷ 5,500 = **$0.71**.
+
+A possible Meterline gateway distribution channel is excluded until its availability, permissions, and actual acquisition costs are verified.
+
+## Conversion scenario
+
+The original funnel assumptions are retained for testing:
+
+- 35% of visitors complete an audit.
+- 10% of completed audits show more than $1,000/month in potential savings.
+- 10% of high-savings audits lead to a booked call.
+- 20% of calls convert into customers.
+
+Calculation:
+
+0.35 × 0.10 × 0.10 × 0.20 = **0.0007 customers per visitor**.
+
+This equals approximately one customer per 1,429 visitors.
+
+Estimated CAC: 1,429 × $0.71 = **approximately $1,015**.
+
+Illustrative LTV/CAC: $43,200 ÷ $1,015 = **approximately 42.6x**.
+
+This is an optimistic, unvalidated scenario. Actual sales conversion, sales-cycle duration, and customer acquisition effort must be measured before relying on this ratio.
+
+## What $1M ARR would require
+
+If the target means **$1M in annual routed customer spend**, at $180,000 per customer annually:
+
+$1,000,000 ÷ $180,000 = 5.56, or approximately **6 customers**.
+
+At the assumed funnel conversion, six customers require approximately:
+
+- 8,571 visitors.
+- 3,000 completed audits.
+- 300 high-savings audits.
+- 30 booked calls.
+- 6 converted customers.
+
+Across 18 months, this averages approximately 476 visitors per month.
+
+However, if $1M means **Meterline's recognized annual revenue**, the calculation changes substantially. At a hypothetical 12% net revenue share of routed spend, each customer generates $21,600 annually, requiring approximately **47 customers** for $1M annual revenue.
+
+The correct target depends on Meterline's actual revenue model.
+
+## What must be validated
+
+1. Average customer spend: the three interviews suggest a range of $3,200–$11,500, not a proven $15,000 average.
+2. Commercial margin: confirm wholesale capacity costs, customer discounts, and realized gross margin.
+3. Conversion: measure audit completion, qualified leads, booked calls, and closed customers.
+4. Retention: validate contract duration, renewal rates, and churn.
+5. Sales cycle: record actual time from first conversation to signed contract.
 
 ## Honest limits
-These are top-down guesses: the sales conversion and margin numbers are the ones to test first with real conversations.
+
+The strongest evidence currently concerns customer problems: model selection, caching, realistic savings, editable AI-inferred inputs, and privacy. The financial model remains hypothetical. Update it using actual acquisition costs, signed contracts, gross margins, and retention data as they become available.
