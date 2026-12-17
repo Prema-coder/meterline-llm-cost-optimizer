@@ -8,8 +8,8 @@ Describe your LLM workloads in plain English or enter them manually. Billtrim tu
 
 Billtrim is built as a lead-generation tool for Meterline, a fictional company created for this internship assignment.
 
-**Live application:** https://meterline-llm-cost-optimizer.netlify.app/optimizer 
-**GitHub repository:** https://github.com/Prema-coder/meterline-llm-cost-optimizer  
+**Live application:** (https://meterline-llm-cost-optimizer.netlify.app/)
+**GitHub repository:**(https://github.com/Prema-coder/meterline-llm-cost-optimizer)
 **Demo video:**(https://drive.google.com/file/d/1G6PaRyALfTisENb_3g2b-hnrtSR1WzZ5/view?usp=sharing)
 
 ---
