@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+body { @apply bg-desk text-ink font-sans antialiased; }
+.num { @apply font-mono tabular-nums; }
+:focus-visible { outline: 3px solid #1F4FFF; outline-offset: 2px; }
+
+/* Receipt: thermal-paper card with a perforated bottom edge. */
+.receipt {
+  background: #FBFCFB;
+  box-shadow: 0 1px 0 #C9D2DA, 0 18px 30px -22px rgba(14, 27, 42, 0.45);
+  --tooth: 10px;
+  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 5px, #000 5.5px) bottom / var(--tooth) 100% repeat-x;
+  mask: radial-gradient(circle at 50% 100%, transparent 5px, #000 5.5px) bottom / var(--tooth) 100% repeat-x;
+  padding-bottom: 18px;
+}
+
+/* The one orchestrated moment: waste lines get struck through once on load. */
+.strike { position: relative; display: inline-block; }
+.strike::after {
+  content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 2px; background: #C0302A;
+  transform-origin: left; animation: strike 700ms 350ms cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .strike::after { animation: none; } }
+
+.field { @apply w-full rounded-md border border-rule bg-white px-3 py-2 text-sm text-ink; }
+.label { @apply mb-1 block text-xs font-medium text-mute; }
+.btn { @apply inline-flex items-center justify-center rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-black disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center justify-center rounded-md border border-rule bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink disabled:opacity-50; }
